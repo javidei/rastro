@@ -490,3 +490,132 @@ const medios = {
     }
   ]
 };
+
+
+// Expedientes históricos sin autor identificado de forma concluyente.
+casos.push(...[
+  {
+    "id": "65",
+    "num": "029",
+    "nombre": "Jack el Destripador",
+    "alias": "Asesinatos de Whitechapel",
+    "region": "Londres",
+    "pais": "Reino Unido",
+    "hechos": "Expediente histórico",
+    "anio": "1888",
+    "balance": "Autor no identificado de forma concluyente",
+    "pena": "No consta condena por el caso",
+    "tipo": "sinresolver",
+    "relato": "La identidad del responsable de los asesinatos de Whitechapel sigue sin estar establecida. Los expedientes históricos documentan la investigación y las circunstancias sociales de las víctimas. Conviene recordar a Mary Ann Nichols, Annie Chapman, Elizabeth Stride, Catherine Eddowes y Mary Jane Kelly como personas, no como elementos de una leyenda.",
+    "pista": "Archivos y teorías",
+    "detalle": "The National Archives conserva documentación policial de la época. Las numerosas teorías posteriores no equivalen a una identificación judicial.",
+    "revision": "No existe una condena de referencia. Las hipótesis y sospechas no deben presentarse como hechos probados.",
+    "fuentes": [
+      "https://www.nationalarchives.gov.uk/explore-the-collection/stories/hoax-letter-signed-by-jack-the-ripper/"
+    ],
+    "sinResolver": true
+  },
+  {
+    "id": "66",
+    "num": "030",
+    "nombre": "El asesino del Zodiaco",
+    "alias": "Zodiac",
+    "region": "California",
+    "pais": "Estados Unidos",
+    "hechos": "Expediente histórico",
+    "anio": "1968",
+    "balance": "Autor no identificado de forma concluyente",
+    "pena": "No consta condena por el caso",
+    "tipo": "sinresolver",
+    "relato": "El nombre Zodiaco designa a un autor de homicidios investigados en California. El caso dio lugar a una amplia investigación policial y a décadas de interpretaciones públicas. La identidad del responsable no ha sido establecida de manera concluyente.",
+    "pista": "Investigación y fuentes",
+    "detalle": "El FBI prestó asistencia técnica a las autoridades locales y conserva documentación histórica. Las hipótesis que aparecen en series y publicaciones no deben confundirse con una resolución oficial.",
+    "revision": "No existe una condena de referencia. Las hipótesis y sospechas no deben presentarse como hechos probados.",
+    "fuentes": [
+      "https://archives.fbi.gov/archives/news/stories/2007/march/zodiac_030207"
+    ],
+    "sinResolver": true
+  },
+  {
+    "id": "67",
+    "num": "031",
+    "nombre": "Elizabeth Short",
+    "alias": "Caso de la Dalia Negra",
+    "region": "California",
+    "pais": "Estados Unidos",
+    "hechos": "Expediente histórico",
+    "anio": "1947",
+    "balance": "Autor no identificado de forma concluyente",
+    "pena": "No consta condena por el caso",
+    "tipo": "sinresolver",
+    "relato": "Elizabeth Short fue una joven cuyo homicidio en Los Ángeles dio lugar a una extensa investigación. La prensa popularizó el sobrenombre de la Dalia Negra. El expediente sigue sin una resolución judicial que establezca quién fue su agresor.",
+    "pista": "La investigación",
+    "detalle": "La policía de Los Ángeles dirigió las pesquisas con asistencia del FBI. Existen múltiples versiones literarias y cinematográficas, pero ninguna sustituye las pruebas judiciales.",
+    "revision": "No existe una condena de referencia. Las hipótesis y sospechas no deben presentarse como hechos probados.",
+    "fuentes": [
+      "https://www.fbi.gov/history/cases-and-criminals/black-dahlia"
+    ],
+    "sinResolver": true
+  },
+  {
+    "id": "68",
+    "num": "032",
+    "nombre": "Asesinatos de Kingsbury Run",
+    "alias": "Caso de Cleveland",
+    "region": "Ohio",
+    "pais": "Estados Unidos",
+    "hechos": "Expediente histórico",
+    "anio": "1935",
+    "balance": "Autor no identificado de forma concluyente",
+    "pena": "No consta condena por el caso",
+    "tipo": "sinresolver",
+    "relato": "Una serie de homicidios investigados en Cleveland durante la década de 1930 permanece sin resolver. El caso refleja también las dificultades sociales de las personas vulnerables durante la Gran Depresión y las limitaciones de las investigaciones de la época.",
+    "pista": "Memoria documental",
+    "detalle": "El museo de la policía de Cleveland conserva una colección sobre el expediente. Describe sus principales líneas históricas y las limitaciones de la documentación disponible. No hay un autor establecido judicialmente.",
+    "revision": "No existe una condena de referencia. Las hipótesis y sospechas no deben presentarse como hechos probados.",
+    "fuentes": [
+      "https://www.clevelandpolicemuseum.org/collections/torso-murders/"
+    ],
+    "sinResolver": true
+  }
+]);
+Object.assign(medios,{
+  "65": [
+    {
+      "titulo": "Jack el Destripador (1988)",
+      "tipo": "Miniserie de ficción",
+      "plataforma": "Filmin",
+      "url": "https://www.filmin.es/serie/jack-el-destripador",
+      "estado": "Ficha del catálogo ES",
+      "descripcion": "Recreación televisiva con Michael Caine; su interpretación del caso no es una resolución histórica."
+    }
+  ],
+  "66": [
+    {
+      "titulo": "Soy Zodiac",
+      "tipo": "Serie documental",
+      "plataforma": "Netflix",
+      "url": "https://www.netflix.com/es/title/81681626",
+      "estado": "Ficha del catálogo ES",
+      "descripcion": "Explora una hipótesis sobre el caso mediante testimonios. No acredita la identidad del autor."
+    },
+    {
+      "titulo": "Zodiac (2007)",
+      "tipo": "Película de ficción",
+      "plataforma": "Consulta de catálogo",
+      "url": "https://www.justwatch.com/es/pelicula/zodiac",
+      "estado": "Consulta de disponibilidad ES",
+      "descripcion": "Película de David Fincher centrada en la investigación periodística y policial; dramatización."
+    }
+  ],
+  "67": [
+    {
+      "titulo": "La Dalia Negra (2006)",
+      "tipo": "Película de ficción",
+      "plataforma": "Movistar Plus+",
+      "url": "https://www.justwatch.com/es/pelicula/la-dalia-negra",
+      "estado": "Catálogo ES según JustWatch",
+      "descripcion": "Adaptación de la novela de James Ellroy, no reconstrucción documental ni resolución del caso."
+    }
+  ]
+});

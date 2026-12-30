@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
- folder:'M3 5h7l2 3h9v12H3Z M3 11h18',mark:'M6 3h12v18l-6-4-6 4Z',
+ alert:'M12 3 2 21h20L12 3Z M12 9v5m0 3v.5',film:'M3 4h18v16H3z M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4',unknown:'M20 21v-2a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8',folder:'M3 5h7l2 3h9v12H3Z M3 11h18',mark:'M6 3h12v18l-6-4-6 4Z',
  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.5',
  search:'M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 0 1 15 0M16 16l5 5',
  filter:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
@@ -13,7 +13,7 @@ const paths={
 };
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
 document.querySelectorAll('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
-const labels={no:'Sin libertad condicional',si:'Con opción de solicitarla',rev:'Prisión permanente revisable',larga:'Mínimo superior a una vida',capital:'Pena de muerte'};
+const labels={no:'Sin libertad condicional',si:'Con opción de solicitarla',rev:'Prisión permanente revisable',larga:'Mínimo superior a una vida',capital:'Pena de muerte',sinresolver:'Sin resolver'};
 const pos={0:'50% 46%',1:'50% 20%',2:'50% 41%',3:'50% 14%',6:'59% 20%',7:'41% 20%',9:'46% 65%',10:'50% 8%',11:'50% 12%',12:'50% 0%',13:'50% 3%',14:'36% 10%',15:'50% 3%',17:'50% 24%',18:'50% 16%',19:'50% 4%',36:'50% 10%'};
 const style=c=>'--pos:'+(pos[c.id]||'50% 22%');
 const photoUrl=c=>c.imagen||`fotos/${c.id}.webp`;
@@ -21,7 +21,11 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').repl
 // Un reintento local en caso de fallo de la fotografía; las carátulas remotas son opcionales.
 document.addEventListener('error',e=>{const el=e.target;if(!(el instanceof HTMLImageElement))return;if(el.hasAttribute('data-cover')){el.hidden=true;return;}if(!el.hasAttribute('data-case-photo'))return;if(!el.dataset.retry){el.dataset.retry='1';const url=new URL(el.src,location.href);url.searchParams.set('retry','1');el.src=url.href;}else if(el.dataset.retry==='1'){el.dataset.retry='2';el.alt='Fotografía no disponible';el.src='marca.svg';}},true);
 const field=$('query'),cards=$('cards'),detail=$('detail'),guide=$('guide');
-let saved=new Set(),onlySaved=false,noticeTimeout;
+let saved=new Set(),onlySaved=false,noticeTimeout,collection='all';
+const violenceIds=new Set(['9','10','11','12','13','14','15','39','61','62','63','64']);
+const collectionMatches=(c,key)=>key==='all'||(key==='violence'&&violenceIds.has(c.id))||(key==='media'&&(medios[c.id]||[]).length>1)||(key==='unsolved'&&!!c.sinResolver);
+const collectionNotes={violence:'Selección temática de delitos seriales y violencia grave. No es un ranking ni un diagnóstico de sadismo.',media:'Expedientes con varios tratamientos audiovisuales localizados; selección documental, no ranking de popularidad. Comprueba en cada ficha su disponibilidad.',unsolved:'Expedientes sin autor identificado de manera concluyente. Las teorías y sospechas no equivalen a una condena.'};
+const collectionButtons=[...document.querySelectorAll('[data-collection]')];
 try{saved=new Set(JSON.parse(localStorage.getItem('rastro.saved')||'[]').filter(id=>casos.some(c=>c.id===id)))}catch{}
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const decade=c=>Math.floor(c.anio/10)*10+'';
@@ -32,9 +36,11 @@ for(const [key,val] of Object.entries(labels))controls[1].add(new Option(val,key
 for(const d of [...new Set(casos.map(decade))].sort().reverse())controls[2].add(new Option(d+'–'+(+d+9),d));
 for(const p of [...new Set(Object.values(medios).flat().map(m=>m.plataforma))].sort((a,b)=>a.localeCompare(b,'es')))controls[3].add(new Option(p,p));
 const pressed=(el,b)=>el.setAttribute('aria-pressed',String(b));
+const unidentified=()=>`<span class="unknown-portrait" role="img" aria-label="Autor sin identificar">${icon("unknown")}<span>Sin autor identificado</span></span>`;
+const photoMarkup=(c,head=false)=>c.sinResolver?unidentified():`<img ${head?`style="${style(c)}" alt="${c.nombre}"`:'alt=""'} src="${photoUrl(c)}" data-case-photo ${head?"":"loading=\"eager\""} decoding="async">`;
 const card=c=>`<div class="card" style="${style(c)}">
 <a class="open" href="#caso-${c.num}" aria-label="Abrir expediente de ${c.nombre}">
-<span class="shot"><img alt="" src="${photoUrl(c)}" data-case-photo loading="eager" decoding="async">
+<span class="shot">${photoMarkup(c)}
 <span class="caption"><strong>${c.nombre}</strong><span class="alias">${c.alias}</span></span></span>
 <span class="code">EXP. ${c.num}</span>
 <span class="place">${icon('pin')}${c.pais} <em>·</em> ${c.anio} ${icon('arrow')}</span></a>
@@ -42,7 +48,7 @@ const card=c=>`<div class="card" style="${style(c)}">
 function render(){
  const terms=normalize(field.value).split(' ');
  const [country,status,year,platform]=controls.map(el=>el.value);
- const found=casos.filter(c=>(!onlySaved||saved.has(c.id))&&(!country||country===c.pais)&&(!status||status===c.tipo)&&(!year||year===decade(c))&&(!platform||(medios[c.id]||[]).some(m=>m.plataforma===platform))&&terms.every(w=>index.get(c.id).includes(w)));
+ const found=casos.filter(c=>collectionMatches(c,collection)&&(!onlySaved||saved.has(c.id))&&(!country||country===c.pais)&&(!status||status===c.tipo)&&(!year||year===decade(c))&&(!platform||(medios[c.id]||[]).some(m=>m.plataforma===platform))&&terms.every(w=>index.get(c.id).includes(w)));
  const sort=$('sort');
  if(sort.value==='az')found.sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
  if(['old','recent'].includes(sort.value))found.sort((a,b)=>(a.anio-b.anio)*(sort.value==='old'?1:-1));
@@ -54,6 +60,8 @@ function render(){
  $('clear').hidden=!field.value;
  document.querySelector('kbd').hidden=!!field.value;
  pressed($('all'),!onlySaved);pressed($('saved'),onlySaved);
+ collectionButtons.forEach(b=>{const key=b.dataset.collection;pressed(b,key===collection);b.querySelector('.collection-count').textContent=casos.filter(c=>(!onlySaved||saved.has(c.id))&&collectionMatches(c,key)).length});
+ $('collection-note').hidden=collection==='all';$('collection-note').textContent=collectionNotes[collection]||'';
  const active=controls.filter(el=>el.value);
  $('nf').textContent=active.length||'';
  $('applied').innerHTML=active.map(el=>`<button data-remove="${el.id}">${el.selectedOptions[0].text} ${icon('x')}</button>`).join('');
@@ -67,7 +75,8 @@ function render(){
  }
 }
 function reset(){field.value='';controls.forEach(e=>e.value='');render()}
-function section(b){onlySaved=b;reset();$('panel').hidden=true;$('filter').setAttribute('aria-expanded','false')}
+function section(b){onlySaved=b;collection='all';reset();$('panel').hidden=true;$('filter').setAttribute('aria-expanded','false')}
+collectionButtons.forEach(b=>b.onclick=()=>{collection=b.dataset.collection;render()});
 $('all').onclick=()=>section(false);
 $('saved').onclick=()=>section(true);
 $('filter').onclick=()=>{$('panel').hidden=!$('panel').hidden;$('filter').setAttribute('aria-expanded',!$('panel').hidden)};
@@ -75,7 +84,7 @@ $('clear').onclick=()=>{field.value='';render();field.focus()};
 field.oninput=render;
 [...controls,$('sort')].forEach(el=>el.onchange=render);
 $('applied').onclick=e=>{const el=e.target.closest('button');if(el){$(el.dataset.remove).value='';render()}};
-document.querySelectorAll('.reset').forEach(el=>el.onclick=()=>{if(onlySaved&&!saved.size)onlySaved=false;reset()});
+document.querySelectorAll('.reset').forEach(el=>el.onclick=()=>{if(onlySaved&&!saved.size)onlySaved=false;collection='all';reset()});
 function view(list){
  cards.classList.toggle('list',list);pressed($('rows'),list);pressed($('tiles'),!list);
 }
@@ -109,15 +118,15 @@ function route(){
  const related=c.id==='17'?'37':c.id==='37'?'17':null;
  const other=casos.find(f=>f.id===related);
  detail.innerHTML=`<button class="close" aria-label="Cerrar">${icon('x')}</button>
- <div class="head"><img style="${style(c)}" alt="${c.nombre}" src="${photoUrl(c)}" data-case-photo decoding="async"><div>
+ <div class="head">${photoMarkup(c,true)}<div>
  <small>EXP. ${c.num}</small><h2 id="name">${c.nombre}</h2><p>${c.alias}</p>
  <div class="actions"><button data-save="${c.id}" aria-pressed="${saved.has(c.id)}">${icon('mark')}${saved.has(c.id)?'Guardado':'Guardar'}</button>
  <button id="copy">${icon('share')}Enlace</button></div></div></div>
- <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],['Condena de referencia',c.anio],['Pena',c.pena],['Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
- <p>${c.relato}</p><h3>${c.pista}</h3><p>${c.detalle}</p><h3>Condena y posibles revisiones</h3><p>${c.revision}</p>
+ <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],[c.sinResolver?'Año de referencia':'Condena de referencia',c.anio],['Pena',c.pena],[c.sinResolver?'Situación judicial':'Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+ <p>${c.relato}</p><h3>${c.pista}</h3><p>${c.detalle}</p><h3>${c.sinResolver?"Estado del expediente":"Condena y posibles revisiones"}</h3><p>${c.revision}</p>
  ${other?`<a href="#caso-${other.num}">Expediente relacionado · ${other.nombre} →</a>`:''}
  ${mediaSection(c)}
- <h3>Fuentes</h3>${c.credito?`<p class="media-note">${esc(c.credito)}</p>`:''}<div class="links">${c.fuentes.map((s,i)=>link(s,(i+1)+'. '+host(s))).join('')}${link(c.foto,'Foto · '+host(c.foto))}</div></article>`;
+ <h3>Fuentes</h3>${c.credito?`<p class="media-note">${esc(c.credito)}</p>`:''}<div class="links">${c.fuentes.map((s,i)=>link(s,(i+1)+'. '+host(s))).join('')}${c.foto?link(c.foto,'Foto · '+host(c.foto)):''}</div></article>`;
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copy').textContent='Copiado'}catch{window.prompt('Copia este enlace',location.href)}};
  if(!detail.open)detail.showModal();
  detail.scrollTop=0;
@@ -147,3 +156,4 @@ window.addEventListener('hashchange',()=>{if(!detail.open)route()});
 const narrow=matchMedia('(max-width:570px)');
 function hint(){field.placeholder=narrow.matches?'Nombre, alias, víctima…':'Buscar por nombre, alias, víctima o lugar…'}
 narrow.addEventListener('change',hint);hint();render();route();
+

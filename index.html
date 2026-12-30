@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rastro · Archivo criminal</title>
 <meta name="theme-color" content="#101011">
-<meta name="description" content="Busca por nombre, alias, víctima o lugar. Consulta los hechos, las sentencias y las revisiones de libertad condicional de 28 casos documentados.">
+<meta name="description" content="Busca por nombre, alias, víctima o lugar. Consulta los hechos, las sentencias y las revisiones de libertad condicional de 32 expedientes documentados.">
 <link rel="icon" href="marca.svg">
 <link rel="preload" href="tipos/BebasNeue_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=28">
-<script defer src="casos.js"></script><script defer src="extras.js?v=28"></script><script defer src="app.js?v=28"></script>
+<link rel="stylesheet" href="estilo.css?v=32">
+<script defer src="casos.js?v=32"></script><script defer src="extras.js?v=32"></script><script defer src="app.js?v=32"></script>
 </head>
 <body id="top">
 <header><div class="wrap top">
@@ -28,18 +28,27 @@
 <button id="filter" aria-expanded="false" aria-controls="panel"><i data-icon="filter"></i>Filtros<span id="nf"></span></button>
 </div>
 <div id="panel" hidden>
-<label>País de la condena<select id="country"><option value="">Todos los países</option></select></label>
-<label>Libertad condicional<select id="status"><option value="">Todas las situaciones</option></select></label>
-<label>Año de condena<select id="decade"><option value="">Todas las décadas</option></select></label>
+<label>País del expediente<select id="country"><option value="">Todos los países</option></select></label>
+<label>Situación judicial<select id="status"><option value="">Todas las situaciones</option></select></label>
+<label>Año de referencia<select id="decade"><option value="">Todas las décadas</option></select></label>
 <label>Plataforma audiovisual<select id="platform"><option value="">Todas las plataformas</option></select></label>
 <button class="reset">Restablecer</button>
 </div>
 </div></section>
 <div class="wrap results">
+<section class="collections" aria-labelledby="collectionsTitle">
+<h2 id="collectionsTitle">Colecciones</h2>
+<div class="collection-grid" role="group" aria-label="Filtrar por colección">
+<button type="button" class="collection" data-collection="all" aria-pressed="true"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Todos</strong><small>Archivo completo</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="violence" aria-pressed="false"><span class="collection-icon"><i data-icon="alert"></i></span><span><strong>Violencia extrema</strong><small>Delitos seriales y violencia grave</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="media" aria-pressed="false"><span class="collection-icon"><i data-icon="film"></i></span><span><strong>Cobertura mediática</strong><small>Varios documentales, series o películas</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="unsolved" aria-pressed="false"><span class="collection-icon"><i data-icon="unknown"></i></span><span><strong>Sin rostro o sin resolver</strong><small>Autor no identificado</small></span><span class="collection-count"></span></button>
+</div><p id="collection-note" hidden></p>
+</section>
 <div id="applied"></div>
 <div class="bar"><h2><span id="amount"></span> <span id="heading">expedientes</span></h2>
 <div class="tools">
-<label class="sort"><i data-icon="sort"></i><span id="orderText">N.º de expediente</span><i data-icon="down"></i><select id="sort" aria-label="Ordenar por"><option value="num">N.º de expediente</option><option value="az">Nombre A–Z</option><option value="recent">Condena más reciente</option><option value="old">Condena más antigua</option></select></label>
+<label class="sort"><i data-icon="sort"></i><span id="orderText">N.º de expediente</span><i data-icon="down"></i><select id="sort" aria-label="Ordenar por"><option value="num">N.º de expediente</option><option value="az">Nombre A–Z</option><option value="recent">Referencia más reciente</option><option value="old">Referencia más antigua</option></select></label>
 <div class="views"><button id="tiles" aria-label="Vista de cuadrícula" aria-pressed="true"><i data-icon="tiles"></i></button><button id="rows" aria-label="Vista de lista" aria-pressed="false"><i data-icon="rows"></i></button></div>
 </div></div>
 <div id="cards"></div>
@@ -50,8 +59,8 @@
 <dialog id="detail" aria-labelledby="name"></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"><button class="close" aria-label="Cerrar"><i data-icon="x"></i></button>
 <article><h2 id="guideTitle">Sobre el archivo</h2>
-<p>Rastro reúne 28 expedientes de España, Estados Unidos y Reino Unido. Cada ficha identifica las fuentes del relato y del retrato. Los hermanos Menéndez comparten expediente porque fueron juzgados por los mismos hechos.</p>
-<h3>Cómo leer las cifras</h3><p>El país corresponde al tribunal que dictó la pena. La fecha de la tarjeta es la del veredicto o la primera condena recogida. El texto explica las modificaciones posteriores. Distinguimos las muertes probadas de las atribuidas y separamos el cargo de conspiración de Joaquín Guzmán.</p>
+<p>Rastro reúne 32 expedientes de España, Estados Unidos y Reino Unido. Cada ficha identifica las fuentes del relato y del retrato. Los hermanos Menéndez comparten expediente porque fueron juzgados por los mismos hechos.</p>
+<h3>Colecciones</h3><p>Las colecciones no establecen un ranking de personas ni de atrocidades. Violencia extrema reúne expedientes de delitos seriales y violencia grave; no es un diagnóstico de sadismo. Cobertura mediática selecciona expedientes con más de una referencia audiovisual localizada. En sin resolver se incluyen expedientes sin autor establecido judicialmente; no se muestran retratos inventados.</p><h3>Cómo leer las cifras</h3><p>El país corresponde al tribunal que dictó la pena. La fecha de la tarjeta es la del veredicto o la primera condena recogida. El texto explica las modificaciones posteriores. Distinguimos las muertes probadas de las atribuidas y separamos el cargo de conspiración de Joaquín Guzmán.</p>
 <h3>¿Pueden salir de prisión?</h3><p>Una audiencia permite solicitar la libertad, sin garantizarla. En España la prisión permanente revisable exige una decisión judicial. En Inglaterra y Gales una orden de cumplimiento íntegro excluye la libertad condicional ordinaria. En Estados Unidos el régimen depende de la jurisdicción y la fecha del delito.</p>
 <p>Las fichas recogen resoluciones documentadas hasta diciembre de 2026. Las decisiones posteriores pueden cambiar la situación. Los enlaces de cada expediente permiten consultar las fuentes originales.</p>
 <h3>Fotografías y créditos</h3><p>Los retratos se muestran en blanco y negro en el índice. Abre la referencia fotográfica de cada ficha para consultar su procedencia. Los derechos de cada imagen corresponden a sus titulares.</p>
@@ -61,3 +70,4 @@
 </article></dialog>
 <div id="notice" role="status" aria-live="polite"></div><div id="announce" class="sr" aria-live="polite"></div>
 </body></html>
+

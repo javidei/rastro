@@ -216,3 +216,26 @@ article p,#empty p{color:#c6beb9}article a{color:#e99387}
 .media-info a{display:inline-flex;font-size:13px;border:1px solid #68504d;padding:7px 10px;border-radius:6px;color:#efaaa0;text-decoration:none;margin-top:auto;overflow-wrap:anywhere;white-space:normal}
 .media-info a:hover{background:#352629}.media-credit{font-size:10px;color:#a49a94}
 @media(max-width:570px){.media-grid{grid-template-columns:1fr}.media-info{padding:12px}.media-cover{max-height:210px}.media-section{margin:24px 0}}
+
+
+/* Colecciones temáticas: sin orden de gravedad ni de notoriedad. */
+.collections{padding-top:27px}
+.collections h2{margin-bottom:13px;font-size:19px}
+.collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.collection{min-height:77px;justify-content:flex-start;text-align:left;background:#1b191b;border:1px solid var(--line);border-radius:8px;padding:12px;gap:10px;color:var(--paper)}
+.collection:hover{background:#242024;border-color:#785752}
+.collection[aria-pressed=true]{background:#302225;border-color:#b05b53}
+.collection-icon{display:grid;place-items:center;min-width:31px;height:34px;color:#dc897e}
+.collection strong,.collection small{display:block;line-height:1.35}
+.collection strong{font-size:14px;font-weight:700}
+.collection small{font-size:11px;color:var(--mute);margin-top:4px}
+.collection-count{font:12px monospace;margin-left:auto;color:#d4a49a;align-self:flex-start;padding:2px 0}
+#collection-note{font-size:13px;color:var(--mute);margin-top:12px;line-height:1.5}
+.unknown-portrait{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;height:100%;width:100%;background:radial-gradient(ellipse at 50% 33%,#3b3336,#211e20 72%);color:#ab9998;text-align:center;padding:15px}
+.unknown-portrait svg{width:53px;height:53px;color:#b29b98}
+.unknown-portrait>span{font-size:11px;letter-spacing:.03em}
+.shot .unknown-portrait{padding-bottom:26%}
+.head .unknown-portrait{width:32%;aspect-ratio:1/1.05;flex-shrink:0;border-radius:6px}
+.list .unknown-portrait{padding:0}.list .unknown-portrait svg{width:35px;height:35px}.list .unknown-portrait>span{display:none}
+@media(max-width:1050px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.collections{padding-top:20px}.collections h2{font-size:17px;margin-bottom:10px}.collection-grid{gap:7px}.collection{padding:9px;min-height:76px;gap:6px}.collection-icon{min-width:22px}.collection-icon svg{width:19px;height:19px}.collection strong{font-size:12px}.collection small{font-size:10px}.collection-count{font-size:11px}.head .unknown-portrait{width:34%;aspect-ratio:.86}.head .unknown-portrait svg{width:36px;height:36px}.shot .unknown-portrait svg{width:40px;height:40px}.shot .unknown-portrait>span{font-size:10px}}
