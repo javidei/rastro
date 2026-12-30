@@ -174,3 +174,30 @@ dl{font-size:13px;gap:12px}.head small{font-size:10px}
 .head img[src="fotos/4.webp"]{width:80%;max-width:230px;display:block;margin-bottom:12px}
 .shot img[src="fotos/4.webp"]{object-position:center 30%}
 }
+
+/* Paleta nocturna de bajo brillo: grafito y rojo apagado. */
+:root{color-scheme:dark;--bg:#101012;--paper:#d4cfc7;--mute:#a9a4a2;--line:#343033;--hot:#e16b60;--panel:#1b191b}
+body{background:var(--bg);color:var(--paper)}
+header{background:#121113;border-bottom-color:var(--line)}
+button:hover,a:hover,nav button[aria-pressed=true],#total,.field input,#panel select,.views button[aria-pressed=true],.code,.save{color:#ded6cb}
+nav button,#about,footer,.lead>p,.field,.sort,.place{color:#b9b1ac}
+#total{background:#302c2e}
+.hero{background:linear-gradient(105deg,#191719,#141416 65%,#24191a)}
+.art{opacity:.62}.print{opacity:.55}
+.field,#panel select{background:#221f21;border-color:#443d40}
+.field:focus-within{border-color:#b49b91}
+input::placeholder,dt,.views button{color:#aaa29e}
+#filter{background:#9e3934;color:#efe2d9}#filter:hover,#filter[aria-expanded=true]{background:#ab413a}
+#panel label{color:#bdb5af}.reset{color:#e88a81}
+#applied button,.actions button,.links a{background:#252123;border-color:#443b3c;color:var(--paper)}
+.sort option{background:#221e20}.sort:focus-within{outline-color:#a99b96}
+.views button[aria-pressed=true]{background:#3a3234}
+.card{background:var(--panel);border-color:#343033}.card:hover{border-color:#74625e}
+.shot{background:#262225}.caption strong{color:#dbd4c8}.alias{color:#c8beba}
+.place svg:last-child{color:#a89c95}
+dialog{background:#1b191b;border-color:#443b3d;color:var(--paper)}
+.head{background:linear-gradient(105deg,#302426,#1b191b)}
+article p,#empty p{color:#c6beb9}article a{color:#e99387}
+.links a:hover,.actions button:hover{border-color:#9b827a}
+#notice:not(:empty){background:#2c2528;color:#ded6cb;border:1px solid #62504f}
+@media(max-width:570px){#panel{background:#1b191b}.art{opacity:.5}}
