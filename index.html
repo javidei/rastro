@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rastro · Archivo criminal</title>
+<meta name="theme-color" content="#101011">
+<meta name="description" content="Busca por nombre, alias, víctima o lugar. Consulta los hechos, las sentencias y las revisiones de libertad condicional de 24 casos documentados.">
+<link rel="icon" href="marca.svg">
+<link rel="preload" href="tipos/BebasNeue_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script defer src="casos.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap top">
+<a class="brand" href="./"><img src="marca.svg" alt="" width="34" height="38">RASTRO</a>
+<nav><button id="all" aria-pressed="true"><i data-icon="folder"></i>Archivo</button><button id="saved" aria-pressed="false"><i data-icon="mark"></i>Guardados <small id="total"></small></button></nav>
+<button id="about" aria-label="Sobre el archivo"><i data-icon="info"></i><span>Sobre el archivo</span></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="art" aria-hidden="true"><div class="grid"></div><div class="print"></div><div class="scan"></div><b>+</b><b>+</b><b>+</b><b>+</b></div>
+<div class="wrap lead">
+<h1>Archivo criminal<span>.</span></h1>
+<p>Hechos, condenas y libertad condicional en casos reales.</p>
+<div class="searchrow">
+<div class="field"><i data-icon="search"></i><input id="query" type="search" aria-label="Buscar en el archivo" placeholder="Buscar por nombre, alias, víctima o lugar…" autocomplete="off"><kbd>/</kbd><button hidden id="clear" type="button" aria-label="Borrar búsqueda"><i data-icon="x"></i></button></div>
+<button id="filter" aria-expanded="false" aria-controls="panel"><i data-icon="filter"></i>Filtros<span id="nf"></span></button>
+</div>
+<div id="panel" hidden>
+<label>País de la condena<select id="country"><option value="">Todos los países</option></select></label>
+<label>Libertad condicional<select id="status"><option value="">Todas las situaciones</option></select></label>
+<label>Año de condena<select id="decade"><option value="">Todas las décadas</option></select></label>
+<button class="reset">Restablecer</button>
+</div>
+</div></section>
+<div class="wrap results">
+<div id="applied"></div>
+<div class="bar"><h2><span id="amount"></span> <span id="heading">expedientes</span></h2>
+<div class="tools">
+<label class="sort"><i data-icon="sort"></i><span id="orderText">N.º de expediente</span><i data-icon="down"></i><select id="sort" aria-label="Ordenar por"><option value="num">N.º de expediente</option><option value="az">Nombre A–Z</option><option value="recent">Condena más reciente</option><option value="old">Condena más antigua</option></select></label>
+<div class="views"><button id="tiles" aria-label="Vista de cuadrícula" aria-pressed="true"><i data-icon="tiles"></i></button><button id="rows" aria-label="Vista de lista" aria-pressed="false"><i data-icon="rows"></i></button></div>
+</div></div>
+<div id="cards"></div>
+<section id="empty" hidden><i data-icon="folder"></i><h3></h3><p></p><button class="reset"></button></section>
+</div>
+</main>
+<footer class="wrap"><a href="./" class="brand"><img src="marca.svg" alt="" width="25">RASTRO</a><button id="credits">Fuentes y criterios</button><a href="#top" id="up">Volver arriba ↑</a></footer>
+<dialog id="detail" aria-labelledby="name"></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><button class="close" aria-label="Cerrar"><i data-icon="x"></i></button>
+<article><h2 id="guideTitle">Sobre el archivo</h2>
+<p>Rastro reúne 24 expedientes de España, Estados Unidos y Reino Unido. Cada ficha identifica las fuentes del relato y del retrato. Los hermanos Menéndez comparten expediente porque fueron juzgados por los mismos hechos.</p>
+<h3>Cómo leer las cifras</h3><p>El país corresponde al tribunal que dictó la pena. La fecha de la tarjeta es la del veredicto o la primera condena recogida. El texto explica las modificaciones posteriores. Distinguimos las muertes probadas de las atribuidas y separamos el cargo de conspiración de Joaquín Guzmán.</p>
+<h3>¿Pueden salir de prisión?</h3><p>Una audiencia permite solicitar la libertad, sin garantizarla. En España la prisión permanente revisable exige una decisión judicial. En Inglaterra y Gales una orden de cumplimiento íntegro excluye la libertad condicional ordinaria. En Estados Unidos el régimen depende de la jurisdicción y la fecha del delito.</p>
+<p>Las fichas recogen resoluciones documentadas hasta diciembre de 2026. Las decisiones posteriores pueden cambiar la situación. Los enlaces de cada expediente permiten consultar las fuentes originales.</p>
+<h3>Fotografías y créditos</h3><p>Los retratos se muestran en blanco y negro en el índice. Abre la referencia fotográfica de cada ficha para consultar su procedencia. Los derechos de cada imagen corresponden a sus titulares.</p>
+<p><a href="https://commons.wikimedia.org/wiki/File:Fingerprintforcriminologystubs.jpg" target="_blank" rel="noopener">Huella de Cyrillic</a>, con color aplicado por CSS, bajo licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Tipografías Inter y Bebas Neue bajo licencia SIL OFL.</p>
+<h3>Guardados</h3><p>El navegador conserva los marcadores en este dispositivo. Borrar sus datos también borra los guardados.</p>
+</article></dialog>
+<div id="notice" role="status" aria-live="polite"></div><div id="announce" class="sr" aria-live="polite"></div>
+</body></html>
