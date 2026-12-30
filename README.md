@@ -2,13 +2,17 @@
 
 [Consultar el archivo](https://javidei.github.io/rastro/)
 
-24 expedientes con fotografías, fuentes y situación jurídica documentada. La búsqueda admite nombres, alias, víctimas y lugares, también sin tildes. Las fichas se pueden enlazar con su identificador, por ejemplo [EXP. 004](https://javidei.github.io/rastro/#caso-004).
+28 expedientes con fotografías, fuentes y situación jurídica documentada. La búsqueda admite nombres, alias, víctimas y lugares, también sin tildes. Las fichas se pueden enlazar con su identificador, por ejemplo [EXP. 004](https://javidei.github.io/rastro/#caso-004).
 
 ## Uso y mantenimiento
 
-La web estática se sirve desde la raíz de la rama `main`. Para probarla en local, ejecuta `python -m http.server 8000` y abre http://localhost:8000. Los marcadores se almacenan en el navegador. No hay analítica, servicios de terceros ni claves de API.
+La web estática se sirve desde la raíz de la rama `main`. Para probarla en local, ejecuta `python -m http.server 8000` y abre http://localhost:8000. Los marcadores se almacenan en el navegador. No hay analítica ni claves de API; las imágenes promocionales opcionales se cargan desde JustWatch.
 
-Cada entrada de `casos.js` contiene un identificador de fotografía, un número de expediente permanente, el país del tribunal, el año de la primera condena, los hechos, la pena y enlaces de consulta. Al incorporar una ficha, usa números nuevos, conserva los anteriores y añade el retrato en `fotos/` con el nombre del identificador y extensión WebP. Actualiza el recuento y la fecha de revisión en `index.html`.
+Cada entrada de `casos.js` o `extras.js` contiene un identificador de fotografía, un número de expediente permanente, el país del tribunal, el año de la primera condena, los hechos, la pena y enlaces de consulta. Al incorporar una ficha, usa números nuevos, conserva los anteriores y añade el retrato en `fotos/` con el nombre del identificador y extensión WebP o el campo `imagen` explícito. Actualiza el recuento y la fecha de revisión en `index.html`.
+
+## Mediateca
+
+`extras.js` incluye 37 referencias audiovisuales para los 28 expedientes, consultadas el 30/12/2026 para España. Los datos son orientativos: la disponibilidad y los planes cambian. Las imágenes de los títulos remiten a JustWatch y no se usan como fotografías de los hechos. Los cuatro retratos nuevos enlazan su procedencia en Wikimedia Commons.
 
 ## Procedencia
 

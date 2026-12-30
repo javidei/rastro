@@ -16,28 +16,33 @@ document.querySelectorAll('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.
 const labels={no:'Sin libertad condicional',si:'Con opción de solicitarla',rev:'Prisión permanente revisable',larga:'Mínimo superior a una vida',capital:'Pena de muerte'};
 const pos={0:'50% 46%',1:'50% 20%',2:'50% 41%',3:'50% 14%',6:'59% 20%',7:'41% 20%',9:'46% 65%',10:'50% 8%',11:'50% 12%',12:'50% 0%',13:'50% 3%',14:'36% 10%',15:'50% 3%',17:'50% 24%',18:'50% 16%',19:'50% 4%',36:'50% 10%'};
 const style=c=>'--pos:'+(pos[c.id]||'50% 22%');
+const photoUrl=c=>c.imagen||`fotos/${c.id}.webp`;
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+// Un reintento local en caso de fallo de la fotografía; las carátulas remotas son opcionales.
+document.addEventListener('error',e=>{const el=e.target;if(!(el instanceof HTMLImageElement))return;if(el.hasAttribute('data-cover')){el.hidden=true;return;}if(!el.hasAttribute('data-case-photo'))return;if(!el.dataset.retry){el.dataset.retry='1';const url=new URL(el.src,location.href);url.searchParams.set('retry','1');el.src=url.href;}else if(el.dataset.retry==='1'){el.dataset.retry='2';el.alt='Fotografía no disponible';el.src='marca.svg';}},true);
 const field=$('query'),cards=$('cards'),detail=$('detail'),guide=$('guide');
 let saved=new Set(),onlySaved=false,noticeTimeout;
 try{saved=new Set(JSON.parse(localStorage.getItem('rastro.saved')||'[]').filter(id=>casos.some(c=>c.id===id)))}catch{}
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const decade=c=>Math.floor(c.anio/10)*10+'';
-const index=new Map(casos.map(c=>[c.id,normalize([c.nombre,c.alias,c.pais,c.region,c.hechos,c.anio,c.pena,c.balance,c.relato,c.pista,c.detalle,c.revision,labels[c.tipo],c.num,c.pais==='Estados Unidos'?'EEUU USA Estados Unidos EE UU':c.pais==='Reino Unido'?'Inglaterra UK':'',c.id==='3'?'México':c.id==='12'?'Ed Kemper':''].join(' '))]));
-const controls=[$('country'),$('status'),$('decade')];
+const index=new Map(casos.map(c=>[c.id,normalize([c.nombre,c.alias,c.pais,c.region,c.hechos,c.anio,c.pena,c.balance,c.relato,c.pista,c.detalle,c.revision,labels[c.tipo],c.num,c.pais==='Estados Unidos'?'EEUU USA Estados Unidos EE UU':c.pais==='Reino Unido'?'Inglaterra UK':'',c.id==='3'?'México':c.id==='12'?'Ed Kemper':'',...(medios[c.id]||[]).flatMap(m=>[m.titulo,m.plataforma,m.tipo])].join(' '))]));
+const controls=[$('country'),$('status'),$('decade'),$('platform')];
 for(const p of [...new Set(casos.map(c=>c.pais))].sort())controls[0].add(new Option(p,p));
 for(const [key,val] of Object.entries(labels))controls[1].add(new Option(val,key));
 for(const d of [...new Set(casos.map(decade))].sort().reverse())controls[2].add(new Option(d+'–'+(+d+9),d));
+for(const p of [...new Set(Object.values(medios).flat().map(m=>m.plataforma))].sort((a,b)=>a.localeCompare(b,'es')))controls[3].add(new Option(p,p));
 const pressed=(el,b)=>el.setAttribute('aria-pressed',String(b));
 const card=c=>`<div class="card" style="${style(c)}">
 <a class="open" href="#caso-${c.num}" aria-label="Abrir expediente de ${c.nombre}">
-<span class="shot"><img alt="" src="fotos/${c.id}.webp" loading="${+c.num<=8?'eager':'lazy'}">
+<span class="shot"><img alt="" src="${photoUrl(c)}" data-case-photo loading="eager" decoding="async">
 <span class="caption"><strong>${c.nombre}</strong><span class="alias">${c.alias}</span></span></span>
 <span class="code">EXP. ${c.num}</span>
 <span class="place">${icon('pin')}${c.pais} <em>·</em> ${c.anio} ${icon('arrow')}</span></a>
 <button class="save" data-save="${c.id}" aria-label="Guardar a ${c.nombre}" aria-pressed="${saved.has(c.id)}">${icon('mark')}</button></div>`;
 function render(){
  const terms=normalize(field.value).split(' ');
- const [country,status,year]=controls.map(el=>el.value);
- const found=casos.filter(c=>(!onlySaved||saved.has(c.id))&&(!country||country===c.pais)&&(!status||status===c.tipo)&&(!year||year===decade(c))&&terms.every(w=>index.get(c.id).includes(w)));
+ const [country,status,year,platform]=controls.map(el=>el.value);
+ const found=casos.filter(c=>(!onlySaved||saved.has(c.id))&&(!country||country===c.pais)&&(!status||status===c.tipo)&&(!year||year===decade(c))&&(!platform||(medios[c.id]||[]).some(m=>m.plataforma===platform))&&terms.every(w=>index.get(c.id).includes(w)));
  const sort=$('sort');
  if(sort.value==='az')found.sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
  if(['old','recent'].includes(sort.value))found.sort((a,b)=>(a.anio-b.anio)*(sort.value==='old'?1:-1));
@@ -95,7 +100,8 @@ function save(btn){
 }
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-save]');if(btn)save(btn)});
 const host=url=>new URL(url).hostname.replace(/^www\./,'');
-const link=(url,txt)=>`<a href="${url}" rel="noopener noreferrer" target="_blank">${txt} ↗</a>`;
+const link=(url,txt)=>`<a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${esc(txt)} ↗</a>`;
+function mediaSection(c){const list=medios[c.id]||[];return `<section class="media-section"><h3>Documentales, series y películas</h3><p class="media-note">Consulta para España: 30/12/2026. Una ficha de catálogo no garantiza que esté incluida en tu suscripción. Los catálogos cambian.</p>${list.length?`<div class="media-grid">${list.map(m=>`<div class="media-card">${m.imagen?`<img class="media-cover" src="${esc(m.imagen)}" alt="Imagen promocional de ${esc(m.titulo)}" data-cover loading="lazy" referrerpolicy="no-referrer">`:''}<div class="media-info"><span class="media-kind">${esc(m.tipo)}</span><h4>${esc(m.titulo)}</h4><span class="media-platform">${esc(m.plataforma)}</span><p class="media-state">${esc(m.estado)}</p><p>${esc(m.descripcion)}</p>${link(m.url,m.estado.includes('No disponible')?'Consultar disponibilidad':'Abrir ficha o plataforma')}${m.imagen?'<small class="media-credit">Imagen promocional · JustWatch</small>':''}</div></div>`).join('')}</div>`:'<p>No se ha verificado un título relacionado disponible.</p>'}</section>`;}
 function route(){
  const c=casos.find(c=>location.hash==='#caso-'+c.num);
  if(!c){if(detail.open)detail.close();document.title='Rastro · Archivo criminal';return}
@@ -103,14 +109,15 @@ function route(){
  const related=c.id==='17'?'37':c.id==='37'?'17':null;
  const other=casos.find(f=>f.id===related);
  detail.innerHTML=`<button class="close" aria-label="Cerrar">${icon('x')}</button>
- <div class="head"><img style="${style(c)}" alt="${c.nombre}" src="fotos/${c.id}.webp"><div>
+ <div class="head"><img style="${style(c)}" alt="${c.nombre}" src="${photoUrl(c)}" data-case-photo decoding="async"><div>
  <small>EXP. ${c.num}</small><h2 id="name">${c.nombre}</h2><p>${c.alias}</p>
  <div class="actions"><button data-save="${c.id}" aria-pressed="${saved.has(c.id)}">${icon('mark')}${saved.has(c.id)?'Guardado':'Guardar'}</button>
  <button id="copy">${icon('share')}Enlace</button></div></div></div>
- <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],['Primera condena',c.anio],['Pena',c.pena],['Libertad condicional',c.tipo==='capital'?'No aplicable':labels[c.tipo]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+ <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],['Condena de referencia',c.anio],['Pena',c.pena],['Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  <p>${c.relato}</p><h3>${c.pista}</h3><p>${c.detalle}</p><h3>Condena y posibles revisiones</h3><p>${c.revision}</p>
  ${other?`<a href="#caso-${other.num}">Expediente relacionado · ${other.nombre} →</a>`:''}
- <h3>Fuentes</h3><div class="links">${c.fuentes.map((s,i)=>link(s,(i+1)+'. '+host(s))).join('')}${link(c.foto,'Foto · '+host(c.foto))}</div></article>`;
+ ${mediaSection(c)}
+ <h3>Fuentes</h3>${c.credito?`<p class="media-note">${esc(c.credito)}</p>`:''}<div class="links">${c.fuentes.map((s,i)=>link(s,(i+1)+'. '+host(s))).join('')}${link(c.foto,'Foto · '+host(c.foto))}</div></article>`;
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copy').textContent='Copiado'}catch{window.prompt('Copia este enlace',location.href)}};
  if(!detail.open)detail.showModal();
  detail.scrollTop=0;
