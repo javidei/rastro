@@ -29,7 +29,7 @@ const collectionButtons=[...document.querySelectorAll('[data-collection]')];
 try{saved=new Set(JSON.parse(localStorage.getItem('rastro.saved')||'[]').filter(id=>casos.some(c=>c.id===id)))}catch{}
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const decade=c=>Math.floor(c.anio/10)*10+'';
-const index=new Map(casos.map(c=>[c.id,normalize([c.nombre,c.alias,c.pais,c.region,c.hechos,c.anio,c.pena,c.balance,c.relato,c.pista,c.detalle,c.revision,labels[c.tipo],c.num,c.pais==='Estados Unidos'?'EEUU USA Estados Unidos EE UU':c.pais==='Reino Unido'?'Inglaterra UK':'',c.id==='3'?'México':c.id==='12'?'Ed Kemper':'',...(medios[c.id]||[]).flatMap(m=>[m.titulo,m.plataforma,m.tipo])].join(' '))]));
+const index=new Map(casos.map(c=>[c.id,normalize([c.nombre,c.alias,c.pais,c.region,c.hechos,c.anio,c.pena,c.balance,c.relato,c.pista,c.detalle,c.revision,c.situacion,labels[c.tipo],c.num,c.pais==='Estados Unidos'?'EEUU USA Estados Unidos EE UU':c.pais==='Reino Unido'?'Inglaterra UK':'',c.id==='3'?'México':c.id==='12'?'Ed Kemper':'',...(medios[c.id]||[]).flatMap(m=>[m.titulo,m.plataforma,m.tipo])].join(' '))]));
 const controls=[$('country'),$('status'),$('decade'),$('platform')];
 for(const p of [...new Set(casos.map(c=>c.pais))].sort())controls[0].add(new Option(p,p));
 for(const [key,val] of Object.entries(labels))controls[1].add(new Option(val,key));
@@ -129,7 +129,7 @@ function route(){
  <small>EXP. ${c.num}</small><h2 id="name">${c.nombre}</h2><p>${c.alias}</p>
  <div class="actions"><button data-save="${c.id}" aria-pressed="${saved.has(c.id)}">${icon('mark')}${saved.has(c.id)?'Guardado':'Guardar'}</button>
  <button id="copy">${icon('share')}Enlace</button></div></div></div>
- <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],[c.sinResolver?'Año de referencia':'Condena de referencia',c.anio],['Pena',c.pena],[c.sinResolver||['temporal','historico'].includes(c.tipo)?'Situación judicial':'Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+ <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],[c.sinResolver?'Año de referencia':'Condena de referencia',c.anio],['Pena',c.pena],[c.sinResolver||c.situacion||['temporal','historico'].includes(c.tipo)?'Situación judicial':'Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  <p>${c.relato}</p><h3>${c.pista}</h3><p>${c.detalle}</p><h3>${c.sinResolver?"Estado del expediente":"Condena y posibles revisiones"}</h3><p>${c.revision}</p>
  ${other?`<a href="#caso-${other.num}">Expediente relacionado · ${other.nombre} →</a>`:''}
  ${gallerySection(c)}

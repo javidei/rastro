@@ -2,7 +2,7 @@
 
 [Consultar el archivo](https://javidei.github.io/rastro/)
 
-40 expedientes con fotografías, fuentes y situación jurídica documentada. La búsqueda admite nombres, alias, víctimas y lugares, también sin tildes. Las fichas se pueden enlazar con su identificador, por ejemplo [EXP. 004](https://javidei.github.io/rastro/#caso-004).
+44 expedientes con fotografías, fuentes y situación jurídica documentada. La búsqueda admite nombres, alias, víctimas y lugares, también sin tildes. Las fichas se pueden enlazar con su identificador, por ejemplo [EXP. 004](https://javidei.github.io/rastro/#caso-004).
 
 ## Uso y mantenimiento
 
