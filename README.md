@@ -2,7 +2,7 @@
 
 [Consultar el archivo](https://javidei.github.io/rastro/)
 
-28 expedientes con fotografías, fuentes y situación jurídica documentada. La búsqueda admite nombres, alias, víctimas y lugares, también sin tildes. Las fichas se pueden enlazar con su identificador, por ejemplo [EXP. 004](https://javidei.github.io/rastro/#caso-004).
+36 expedientes con fotografías, fuentes y situación jurídica documentada. La búsqueda admite nombres, alias, víctimas y lugares, también sin tildes. Las fichas se pueden enlazar con su identificador, por ejemplo [EXP. 004](https://javidei.github.io/rastro/#caso-004).
 
 ## Uso y mantenimiento
 
@@ -12,7 +12,7 @@ Cada entrada de `casos.js` o `extras.js` contiene un identificador de fotografí
 
 ## Mediateca
 
-`extras.js` incluye 37 referencias audiovisuales para los 28 expedientes, consultadas el 30/12/2026 para España. Los datos son orientativos: la disponibilidad y los planes cambian. Las imágenes de los títulos remiten a JustWatch y no se usan como fotografías de los hechos. Los cuatro retratos nuevos enlazan su procedencia en Wikimedia Commons.
+`extras.js` incluye referencias audiovisuales para los expedientes, consultadas el 30/12/2026 para España. Los datos son orientativos: la disponibilidad y los planes cambian. Las imágenes de los títulos remiten a JustWatch y no se usan como fotografías de los hechos. Los retratos añadidos en cada revisión enlazan su procedencia y licencia.
 
 ## Procedencia
 

@@ -13,7 +13,7 @@ const paths={
 };
 const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
 document.querySelectorAll('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
-const labels={no:'Sin libertad condicional',si:'Con opción de solicitarla',rev:'Prisión permanente revisable',larga:'Mínimo superior a una vida',capital:'Pena de muerte',sinresolver:'Sin resolver'};
+const labels={no:'Sin libertad condicional',si:'Con opción de solicitarla',rev:'Prisión permanente revisable',larga:'Mínimo superior a una vida',capital:'Pena de muerte',temporal:'Pena de duración determinada',historico:'Expediente histórico',sinresolver:'Sin resolver'};
 const pos={0:'50% 46%',1:'50% 20%',2:'50% 41%',3:'50% 14%',6:'59% 20%',7:'41% 20%',9:'46% 65%',10:'50% 8%',11:'50% 12%',12:'50% 0%',13:'50% 3%',14:'36% 10%',15:'50% 3%',17:'50% 24%',18:'50% 16%',19:'50% 4%',36:'50% 10%'};
 const style=c=>'--pos:'+(pos[c.id]||'50% 22%');
 const photoUrl=c=>c.imagen||`fotos/${c.id}.webp`;
@@ -110,7 +110,12 @@ function save(btn){
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-save]');if(btn)save(btn)});
 const host=url=>new URL(url).hostname.replace(/^www\./,'');
 const link=(url,txt)=>`<a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${esc(txt)} ↗</a>`;
-function mediaSection(c){const list=medios[c.id]||[];return `<section class="media-section"><h3>Documentales, series y películas</h3><p class="media-note">Consulta para España: 30/12/2026. Una ficha de catálogo no garantiza que esté incluida en tu suscripción. Los catálogos cambian.</p>${list.length?`<div class="media-grid">${list.map(m=>`<div class="media-card">${m.imagen?`<img class="media-cover" src="${esc(m.imagen)}" alt="Imagen promocional de ${esc(m.titulo)}" data-cover loading="lazy" referrerpolicy="no-referrer">`:''}<div class="media-info"><span class="media-kind">${esc(m.tipo)}</span><h4>${esc(m.titulo)}</h4><span class="media-platform">${esc(m.plataforma)}</span><p class="media-state">${esc(m.estado)}</p><p>${esc(m.descripcion)}</p>${link(m.url,m.estado.includes('No disponible')?'Consultar disponibilidad':'Abrir ficha o plataforma')}${m.imagen?'<small class="media-credit">Imagen promocional · JustWatch</small>':''}</div></div>`).join('')}</div>`:'<p>No se ha verificado un título relacionado disponible.</p>'}</section>`;}
+function gallerySection(c){
+ const items=c.galeria||[];
+ if(!items.length)return '';
+ return `<section class="media-section"><h3>Archivo fotográfico</h3><div class="archive-gallery">${items.map(a=>`<figure><a href="${esc(a.src)}" target="_blank" rel="noopener noreferrer"><img src="${esc(a.src)}" alt="${esc(a.titulo)}" loading="lazy" decoding="async"></a><figcaption><h4>${esc(a.titulo)}</h4><p>${esc(a.detalle)}</p><small>${esc(a.credito)}</small><div>${link(a.url,'Fuente original')}${a.licencia?link(a.licencia,'Licencia'):''}</div></figcaption></figure>`).join('')}</div></section>`;
+}
+function mediaSection(c){const list=medios[c.id]||[];return `<section class="media-section"><h3>Documentales, series y películas</h3><p class="media-note">Consulta para España: 30–31/12/2026. Una ficha de catálogo no garantiza que esté incluida en tu suscripción. Los catálogos cambian.</p>${list.length?`<div class="media-grid">${list.map(m=>`<div class="media-card">${m.imagen?`<img class="media-cover" src="${esc(m.imagen)}" alt="Imagen promocional de ${esc(m.titulo)}" data-cover loading="lazy" referrerpolicy="no-referrer">`:''}<div class="media-info"><span class="media-kind">${esc(m.tipo)}</span><h4>${esc(m.titulo)}</h4><span class="media-platform">${esc(m.plataforma)}</span><p class="media-state">${esc(m.estado)}</p><p>${esc(m.descripcion)}</p>${link(m.url,m.estado.includes('No disponible')?'Consultar disponibilidad':'Abrir ficha o plataforma')}${m.imagen?'<small class="media-credit">Imagen promocional · JustWatch</small>':''}</div></div>`).join('')}</div>`:'<p>No se ha verificado un título relacionado disponible.</p>'}</section>`;}
 function route(){
  const c=casos.find(c=>location.hash==='#caso-'+c.num);
  if(!c){if(detail.open)detail.close();document.title='Rastro · Archivo criminal';return}
@@ -122,11 +127,12 @@ function route(){
  <small>EXP. ${c.num}</small><h2 id="name">${c.nombre}</h2><p>${c.alias}</p>
  <div class="actions"><button data-save="${c.id}" aria-pressed="${saved.has(c.id)}">${icon('mark')}${saved.has(c.id)?'Guardado':'Guardar'}</button>
  <button id="copy">${icon('share')}Enlace</button></div></div></div>
- <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],[c.sinResolver?'Año de referencia':'Condena de referencia',c.anio],['Pena',c.pena],[c.sinResolver?'Situación judicial':'Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+ <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],[c.sinResolver?'Año de referencia':'Condena de referencia',c.anio],['Pena',c.pena],[c.sinResolver||['temporal','historico'].includes(c.tipo)?'Situación judicial':'Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  <p>${c.relato}</p><h3>${c.pista}</h3><p>${c.detalle}</p><h3>${c.sinResolver?"Estado del expediente":"Condena y posibles revisiones"}</h3><p>${c.revision}</p>
  ${other?`<a href="#caso-${other.num}">Expediente relacionado · ${other.nombre} →</a>`:''}
+ ${gallerySection(c)}
  ${mediaSection(c)}
- <h3>Fuentes</h3>${c.credito?`<p class="media-note">${esc(c.credito)}</p>`:''}<div class="links">${c.fuentes.map((s,i)=>link(s,(i+1)+'. '+host(s))).join('')}${c.foto?link(c.foto,'Foto · '+host(c.foto)):''}</div></article>`;
+ <h3>Fuentes</h3>${c.credito?`<p class="media-note">${esc(c.credito)}${c.licencia?' · '+link(c.licencia,'Licencia'):''}</p>`:''}<div class="links">${c.fuentes.map((s,i)=>link(s,(i+1)+'. '+host(s))).join('')}${c.foto?link(c.foto,'Foto · '+host(c.foto)):''}</div></article>`;
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copy').textContent='Copiado'}catch{window.prompt('Copia este enlace',location.href)}};
  if(!detail.open)detail.showModal();
  detail.scrollTop=0;

@@ -239,3 +239,12 @@ article p,#empty p{color:#c6beb9}article a{color:#e99387}
 .list .unknown-portrait{padding:0}.list .unknown-portrait svg{width:35px;height:35px}.list .unknown-portrait>span{display:none}
 @media(max-width:1050px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.collections{padding-top:20px}.collections h2{font-size:17px;margin-bottom:10px}.collection-grid{gap:7px}.collection{padding:9px;min-height:76px;gap:6px}.collection-icon{min-width:22px}.collection-icon svg{width:19px;height:19px}.collection strong{font-size:12px}.collection small{font-size:10px}.collection-count{font-size:11px}.head .unknown-portrait{width:34%;aspect-ratio:.86}.head .unknown-portrait svg{width:36px;height:36px}.shot .unknown-portrait svg{width:40px;height:40px}.shot .unknown-portrait>span{font-size:10px}}
+
+/* Material de archivo de las fichas: imágenes documentales sin recortarlas. */
+.archive-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:12px 0}
+.archive-gallery figure{margin:0;border:1px solid #37373a;background:#171719;border-radius:8px;overflow:hidden}
+.archive-gallery img{display:block;width:100%;height:220px;object-fit:contain;background:#101011}
+.archive-gallery figcaption{padding:12px;overflow-wrap:anywhere}
+.archive-gallery h4{margin:0 0 6px;font-size:1rem}
+.archive-gallery small{display:block;color:#a6a6aa;font-size:.8rem;margin:6px 0}
+.archive-gallery figcaption div{display:flex;flex-wrap:wrap;gap:8px}
