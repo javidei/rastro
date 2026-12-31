@@ -38,7 +38,8 @@ for(const p of [...new Set(Object.values(medios).flat().map(m=>m.plataforma))].s
 const pressed=(el,b)=>el.setAttribute('aria-pressed',String(b));
 const unidentified=()=>`<span class="unknown-portrait" role="img" aria-label="Autor sin identificar">${icon("unknown")}<span>Sin autor identificado</span></span>`;
 const withheld=()=>`<span class="unknown-portrait" role="img" aria-label="Retrato no publicado">${icon("unknown")}<span>Retrato no publicado</span></span>`;
-const photoMarkup=(c,head=false)=>c.sinResolver?unidentified():c.sinRetrato?withheld():`<img ${head?`style="${style(c)}" alt="${c.nombre}"`:'alt=""'} src="${photoUrl(c)}" data-case-photo ${head?"":"loading=\"eager\""} decoding="async">`;
+const contextual=c=>`<span class="context-portrait"><img src="${esc(c.imagenContexto)}" alt="${esc(c.fotoContexto)} (imagen de contexto)" loading="lazy" decoding="async"><span class="context-label">Imagen de contexto</span></span>`;
+const photoMarkup=(c,head=false)=>c.sinResolver?unidentified():c.imagenContexto?contextual(c):c.sinRetrato?withheld():`<img ${head?`style="${style(c)}" alt="${c.nombre}"`:'alt=""'} src="${photoUrl(c)}" data-case-photo ${head?"":"loading=\"eager\""} decoding="async">`;
 const card=c=>`<div class="card" style="${style(c)}">
 <a class="open" href="#caso-${c.num}" aria-label="Abrir expediente de ${c.nombre}">
 <span class="shot">${photoMarkup(c)}
