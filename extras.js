@@ -368,7 +368,7 @@ const medios = {
       "plataforma": "GuideDoc",
       "url": "https://guidedoc.tv/es/documental/emanuel-tmdb-557411-pelicula-documental/",
       "estado": "Ficha del servicio",
-      "descripcion": "Documental centrado en víctimas, familiares y comunidad; contexto del racismo y sus consecuencias.",
+      "descripcion": "Relato documental sobre las consecuencias del caso y la investigación; no es una resolución judicial.",
       "imagen": ""
     }
   ],
@@ -379,7 +379,7 @@ const medios = {
       "plataforma": "Netflix",
       "url": "https://www.netflix.com/es/title/81580822",
       "estado": "Catálogo ES",
-      "descripcion": "Documental de contexto histórico e investigación; su ficha no reproduce detalles operativos del ataque.",
+      "descripcion": "Relato documental sobre las consecuencias del caso y la investigación; no es una resolución judicial.",
       "imagen": "https://images.justwatch.com/backdrop/305693432/s640/american-manhunt-the-boston-marathon-bombing.jpg"
     }
   ],
@@ -483,7 +483,7 @@ const medios = {
       "titulo": "Conversaciones con asesinos: Las cintas de John Wayne Gacy",
       "tipo": "Serie documental",
       "plataforma": "Netflix",
-      "url": "https://www.netflix.com/es/title/81298614?clip=81579914&s=a&t=cp&vlang=es",
+      "url": "https://www.netflix.com/es/title/81298614",
       "estado": "Catálogo ES",
       "descripcion": "Documental basado en material de archivo y testimonio del caso.",
       "imagen": "https://images.justwatch.com/backdrop/301074342/s640/conversations-with-a-killer-the-john-wayne-gacy-tapes.jpg"

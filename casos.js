@@ -498,46 +498,69 @@ const casos = [
   {
     "id": "19",
     "nombre": "Dylann Roof",
-    "alias": "Iglesia de Charleston",
+    "alias": "Delitos federales de odio racial",
     "region": "Carolina del Sur",
-    "hechos": "2015",
+    "hechos": "Delitos de odio racial y obstrucción del ejercicio religioso",
     "anio": "2016",
-    "balance": "9 asesinatos",
+    "balance": "Condena federal",
     "pena": "Pena de muerte federal",
     "tipo": "capital",
-    "relato": "El 17 de junio de 2015 Roof asistió a un grupo de estudio bíblico en la iglesia afroamericana Emanuel AME de Charleston. Al final de la reunión asesinó a nueve asistentes, entre ellos el pastor y senador estatal Clementa Pinckney.",
-    "pista": "Por qué intervino la justicia federal",
-    "detalle": "La fiscalía acreditó que Roof había elegido a sus víctimas por ser negras y que el ataque impidió el ejercicio de su religión. En diciembre de 2016 el jurado lo declaró culpable de los 33 cargos federales, incluidos delitos de odio y de armas.",
-    "revision": "En enero de 2017 el jurado federal de Charleston decidió imponer la pena capital. La libertad condicional no es aplicable a esa sentencia.",
+    "relato": "La causa federal se resolvió por delitos de odio racial y obstrucción del ejercicio de la religión contra miembros de una comunidad afroamericana de Charleston. El proceso dio lugar a un debate público sobre el racismo y la protección de la libertad religiosa.",
+    "pista": "Memoria de la comunidad",
+    "detalle": "En el homenaje público se recordó a Clementa Pinckney, pastor y senador estatal. La fotografía del archivo corresponde a un acto de recuerdo, no al hecho investigado.",
+    "revision": "El fallo condenatorio federal es de 2016 y la sentencia de 2017. El tribunal federal de apelación confirmó la condena y la pena en 2021; el Tribunal Supremo denegó el recurso en 2022. Una orden judicial de 2025 documenta una impugnación posterior a la condena. No consta aquí una fecha de ejecución verificada.",
     "num": "023",
     "pais": "Estados Unidos",
     "fuentes": [
       "https://www.justice.gov/usao-sc/pr/federal-jury-sentences-dylann-storm-roof-death",
-      "https://www.justice.gov/crt/case-document/file/1339781/dl?inline=#page=37"
+      "https://www.ca4.uscourts.gov/news-announcements/article/2021/08/25/opinion-of-the-court-17-3-US-v-dylann-roof",
+      "https://www.ca4.uscourts.gov/opinions/252R1.U.pdf",
+      "https://obamawhitehouse.archives.gov/blog/2015/06/26/charleston-president-obama-honors-life-pastor-and-state-senator-clementa-pinckney/"
     ],
-    "foto": "https://en.wikipedia.org/wiki/File:Dylann_Roof_mugshot.jpg"
+    "sinRetrato": true,
+    "credito": "No se reproduce el retrato anterior porque no se ha verificado autorización de reutilización. El archivo fotográfico recoge el homenaje público.",
+    "galeria": [
+      {
+        "src": "fotos/19-archivo-1.webp",
+        "titulo": "Homenaje a Clementa Pinckney",
+        "detalle": "El presidente Obama participa en el homenaje público al pastor y senador estatal. La imagen recuerda a las víctimas y la respuesta comunitaria.",
+        "credito": "Lawrence Jackson / Casa Blanca · 2015 · dominio público · conversión a WebP",
+        "url": "https://commons.wikimedia.org/wiki/File:Barack_Obama_delivers_the_eulogy_at_the_funeral_of_Reverend_Clementa_Pinckney_2015-06-26.jpg"
+      }
+    ]
   },
   {
     "id": "22",
     "nombre": "Dzhokhar Tsarnaev",
-    "alias": "Atentado del maratón de Boston",
+    "alias": "Proceso federal de Boston",
     "region": "Massachusetts",
-    "hechos": "2013",
+    "hechos": "Delitos federales de terrorismo",
     "anio": "2015",
-    "balance": "3 fallecidos en el maratón",
-    "pena": "Pena de muerte federal",
+    "balance": "Condena federal",
+    "pena": "Pena de muerte federal y penas de prisión perpetua",
     "tipo": "capital",
-    "relato": "El 15 de abril de 2013 dos explosiones cerca de la meta del maratón de Boston mataron a Krystle Campbell, Lingzi Lu y Martin Richard. Cientos de personas resultaron heridas. Días después, durante la huida de los hermanos Tsarnaev, también fue asesinado el policía Sean Collier.",
-    "pista": "El recorrido de la sentencia",
-    "detalle": "Un jurado federal declaró culpable a Dzhokhar Tsarnaev en 2015. En 2020 un tribunal de apelación anuló la pena de muerte por cuestiones relacionadas con la selección del jurado y la prueba admitida durante la fase de determinación de la pena.",
-    "revision": "El Tribunal Supremo de Estados Unidos restableció la condena capital en marzo de 2022. Esta pena no contempla libertad condicional. En diciembre de 2026 un juez federal rechazó una petición para apartar retroactivamente a dos miembros del jurado por presunta parcialidad.",
+    "relato": "El proceso penal federal por el atentado de Boston ha tenido una larga trayectoria judicial. El daño a las familias y a la comunidad dio lugar a iniciativas de recuerdo y recuperación.",
+    "pista": "Memoria y examen judicial",
+    "detalle": "El memorial de Boston que recoge la galería fue un espacio de solidaridad pública. Las distintas resoluciones judiciales deben leerse por separado de las reconstrucciones audiovisuales.",
+    "revision": "La sentencia federal es de 2015. En 2022 el Tribunal Supremo restableció la pena capital. En 2024 el Primer Circuito ordenó comprobar una posible parcialidad del jurado; esa decisión no anulaba en sí las condenas ni las penas perpetuas. La revisión de la pena capital debe distinguirse del fallo de culpabilidad.",
     "num": "024",
     "pais": "Estados Unidos",
     "fuentes": [
       "https://www.justice.gov/usao-ma/pr/judge-imposes-death-sentence-boston-marathon-bomber",
-      "https://www.justice.gov/usao-ma/pr/statement-us-attorney-rachael-s-rollins-supreme-court-decision-us-v-tsarnaev",
-      "https://apnews.com/article/620b28e9811215c24edc87e9596e0e64"
+      "https://www.supremecourt.gov/opinions/21pdf/20-443_new_2d8f.pdf",
+      "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/16-6001P2-01A.pdf"
     ],
-    "foto": "https://commons.wikimedia.org/wiki/File:DzhokharATsarnaev.jpg"
+    "foto": "https://commons.wikimedia.org/wiki/File:DzhokharATsarnaev.jpg",
+    "credito": "Massachusetts Registry of Motor Vehicles, fotografía de archivo difundida en 2013; dominio público según Wikimedia Commons; conversión a WebP.",
+    "galeria": [
+      {
+        "src": "fotos/22-archivo-1.webp",
+        "titulo": "Homenaje ciudadano a las víctimas",
+        "detalle": "Fotografía de ofrendas y mensajes solidarios en el memorial temporal de Boston.",
+        "credito": "Sarah Nichols · 2013 · CC BY-SA 2.0 · conversión a WebP",
+        "url": "https://commons.wikimedia.org/wiki/File:Boston_Marathon_Bombing_Memorial_(9249416704).jpg",
+        "licencia": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    ]
   }
 ];

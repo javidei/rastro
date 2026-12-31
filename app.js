@@ -37,7 +37,8 @@ for(const d of [...new Set(casos.map(decade))].sort().reverse())controls[2].add(
 for(const p of [...new Set(Object.values(medios).flat().map(m=>m.plataforma))].sort((a,b)=>a.localeCompare(b,'es')))controls[3].add(new Option(p,p));
 const pressed=(el,b)=>el.setAttribute('aria-pressed',String(b));
 const unidentified=()=>`<span class="unknown-portrait" role="img" aria-label="Autor sin identificar">${icon("unknown")}<span>Sin autor identificado</span></span>`;
-const photoMarkup=(c,head=false)=>c.sinResolver?unidentified():`<img ${head?`style="${style(c)}" alt="${c.nombre}"`:'alt=""'} src="${photoUrl(c)}" data-case-photo ${head?"":"loading=\"eager\""} decoding="async">`;
+const withheld=()=>`<span class="unknown-portrait" role="img" aria-label="Retrato no publicado">${icon("unknown")}<span>Retrato no publicado</span></span>`;
+const photoMarkup=(c,head=false)=>c.sinResolver?unidentified():c.sinRetrato?withheld():`<img ${head?`style="${style(c)}" alt="${c.nombre}"`:'alt=""'} src="${photoUrl(c)}" data-case-photo ${head?"":"loading=\"eager\""} decoding="async">`;
 const card=c=>`<div class="card" style="${style(c)}">
 <a class="open" href="#caso-${c.num}" aria-label="Abrir expediente de ${c.nombre}">
 <span class="shot">${photoMarkup(c)}
