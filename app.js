@@ -21,15 +21,37 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').repl
 // Un reintento local en caso de fallo de la fotografía; las carátulas remotas son opcionales.
 document.addEventListener('error',e=>{const el=e.target;if(!(el instanceof HTMLImageElement))return;if(el.hasAttribute('data-cover')){el.hidden=true;return;}if(!el.hasAttribute('data-case-photo'))return;if(!el.dataset.retry){el.dataset.retry='1';const url=new URL(el.src,location.href);url.searchParams.set('retry','1');el.src=url.href;}else if(el.dataset.retry==='1'){el.dataset.retry='2';el.alt='Fotografía no disponible';el.src='marca.svg';}},true);
 const field=$('query'),cards=$('cards'),detail=$('detail'),guide=$('guide');
-let saved=new Set(),onlySaved=false,noticeTimeout,collection='all';
-const violenceIds=new Set(['9','10','11','12','13','14','15','39','61','62','63','64']);
-const collectionMatches=(c,key)=>key==='all'||(key==='violence'&&violenceIds.has(c.id))||(key==='media'&&(medios[c.id]||[]).length>1)||(key==='unsolved'&&!!c.sinResolver);
-const collectionNotes={violence:'Selección temática de delitos seriales y violencia grave. No es un ranking ni un diagnóstico de sadismo.',media:'Expedientes con varios tratamientos audiovisuales localizados; selección documental, no ranking de popularidad. Comprueba en cada ficha su disponibilidad.',unsolved:'Expedientes sin autor identificado de manera concluyente. Las teorías y sospechas no equivalen a una condena.'};
+let saved=new Set(),onlySaved=false,noticeTimeout,area='homicides',collection='homicides';
+const groups={
+ homicides:new Set('9 2 0 6 4 10 7 1 5 8 11 12 13 14 15 44 18 36 37 17 39 61 62 63 64 82 83 84 85 86 87'.split(' ')),
+ serial:new Set('9 10 11 12 13 14 15 39 61 62 63 64'.split(' ')),
+ acquitted:new Set(['81']),
+ economic:new Set('70 71 72 73 75 76 77 78 79 80 92'.split(' ')),
+ tax:new Set(['69','92']),
+ corruption:new Set(['74','91']),
+ organized:new Set(['3','88']),
+ espionage:new Set(['89','90']),
+ cyber:new Set(['93']),
+ attacks:new Set(['19','22'])
+};
+const otherKeys=['economic','tax','corruption','organized','espionage','cyber','attacks'];
+const collectionMatches=(c,key)=>key==='all'||(key==='other'?otherKeys.some(k=>groups[k].has(c.id)):key==='media'?groups.homicides.has(c.id)&&(medios[c.id]||[]).length>1:key==='unsolved'?!!c.sinResolver:!!groups[key]?.has(c.id));
+const caseCategory=c=>({homicides:'Condena por homicidio',economic:'Delitos económicos',tax:'Delitos fiscales',corruption:'Corrupción',organized:'Crimen organizado',espionage:'Espionaje',cyber:'Ciberdelitos',attacks:'Atentado',unsolved:'Sin resolver',acquitted:'Absuelto de asesinato'})[[ 'homicides','unsolved','acquitted',...otherKeys].find(k=>collectionMatches(c,k))]||'Expediente';
+const collectionNotes={
+ homicides:'La portada muestra únicamente expedientes con condena por asesinato u homicidio.',
+ serial:'Selección temática de delitos seriales, sin orden de gravedad.',
+ media:'Expedientes de homicidio con varias referencias audiovisuales localizadas. Consulta la disponibilidad de cada título.',
+ unsolved:'Expedientes sin autor identificado de manera concluyente. Las sospechas no equivalen a una condena.',
+ acquitted:'Casos en los que no hubo condena penal por homicidio. Las resoluciones civiles y otros delitos se explican por separado.',
+ other:'Archivo separado de los homicidios. Selecciona una categoría para explorar cada tipo de delito.',
+ tax:'Expedientes con sentencias por delitos fiscales, incluidas las recurridas. Una ficha puede aparecer también en otra categoría.',
+ attacks:'Expedientes de atentados documentados, con enfoque judicial.'
+};
 const collectionButtons=[...document.querySelectorAll('[data-collection]')];
 try{saved=new Set(JSON.parse(localStorage.getItem('rastro.saved')||'[]').filter(id=>casos.some(c=>c.id===id)))}catch{}
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const decade=c=>Math.floor(c.anio/10)*10+'';
-const index=new Map(casos.map(c=>[c.id,normalize([c.nombre,c.alias,c.pais,c.region,c.hechos,c.anio,c.pena,c.balance,c.relato,c.pista,c.detalle,c.revision,c.situacion,labels[c.tipo],c.num,c.pais==='Estados Unidos'?'EEUU USA Estados Unidos EE UU':c.pais==='Reino Unido'?'Inglaterra UK':'',c.id==='3'?'México':c.id==='12'?'Ed Kemper':'',...(medios[c.id]||[]).flatMap(m=>[m.titulo,m.plataforma,m.tipo])].join(' '))]));
+const index=new Map(casos.map(c=>[c.id,normalize([c.nombre,c.alias,caseCategory(c),c.pais,c.region,c.hechos,c.anio,c.pena,c.balance,c.relato,c.pista,c.detalle,c.revision,c.situacion,labels[c.tipo],c.num,c.pais==='Estados Unidos'?'EEUU USA Estados Unidos EE UU':c.pais==='Reino Unido'?'Inglaterra UK':'',c.id==='3'?'México':c.id==='12'?'Ed Kemper':'',...(medios[c.id]||[]).flatMap(m=>[m.titulo,m.plataforma,m.tipo])].join(' '))]));
 const controls=[$('country'),$('status'),$('decade'),$('platform')];
 for(const p of [...new Set(casos.map(c=>c.pais))].sort())controls[0].add(new Option(p,p));
 for(const [key,val] of Object.entries(labels))controls[1].add(new Option(val,key));
@@ -43,7 +65,7 @@ const photoMarkup=(c,head=false)=>c.sinResolver?unidentified():c.sinRetrato?with
 const card=c=>`<div class="card" style="${style(c)}">
 <a class="open" href="#caso-${c.num}" aria-label="Abrir expediente de ${c.nombre}">
 <span class="shot">${photoMarkup(c)}
-<span class="caption"><strong>${c.nombre}</strong><span class="alias">${c.alias}</span></span></span>
+<span class="caption"><strong>${c.nombre}</strong><span class="alias">${c.alias}</span><span class="case-category">${caseCategory(c)}</span></span></span>
 <span class="code">EXP. ${c.num}</span>
 <span class="place">${icon('pin')}${c.pais} <em>·</em> ${c.anio} ${icon('arrow')}</span></a>
 <button class="save" data-save="${c.id}" aria-label="Guardar a ${c.nombre}" aria-pressed="${saved.has(c.id)}">${icon('mark')}</button></div>`;
@@ -62,6 +84,12 @@ function render(){
  $('clear').hidden=!field.value;
  document.querySelector('kbd').hidden=!!field.value;
  pressed($('all'),!onlySaved);pressed($('saved'),onlySaved);
+ pressed($('homicides'),!onlySaved&&area==='homicides');pressed($('other'),!onlySaved&&area==='other');
+ $('homicide-collections').hidden=onlySaved||area!=='homicides';
+ $('other-collections').hidden=onlySaved||area!=='other';
+ $('collectionsTitle').textContent=onlySaved?'Tus expedientes':area==='homicides'?'Colecciones de homicidios':'Categorías de otros delitos';
+ $('area-title').innerHTML=(onlySaved?'Guardados':area==='homicides'?'Asesinatos y homicidios':'Otros delitos')+'<span>.</span>';
+ $('area-description').textContent=onlySaved?'Todos tus expedientes guardados, independientemente de la categoría.':area==='homicides'?'Casos con condena por asesinato u homicidio. Consulta sus expedientes, fotografías y resoluciones judiciales.':'Fraudes, corrupción, delitos fiscales, ciberdelitos y otros procesos, en un archivo separado.';
  collectionButtons.forEach(b=>{const key=b.dataset.collection;pressed(b,key===collection);b.querySelector('.collection-count').textContent=casos.filter(c=>(!onlySaved||saved.has(c.id))&&collectionMatches(c,key)).length});
  $('collection-note').hidden=collection==='all';$('collection-note').textContent=collectionNotes[collection]||'';
  const active=controls.filter(el=>el.value);
@@ -72,21 +100,22 @@ function render(){
  if(!found.length){
   const first=onlySaved&&!saved.size;
   $('empty').querySelector('h3').textContent=first?'Aún no has guardado expedientes':'Sin coincidencias';
-  $('empty').querySelector('p').textContent=first?'Usa el marcador de una ficha para volver a ella aquí.':'Prueba con otro nombre o quita algún filtro.';
+  $('empty').querySelector('p').textContent=first?'Usa el marcador de una ficha para volver a ella aquí.':area==='homicides'&&!onlySaved?'Prueba con otro nombre o cambia a Otros delitos si buscas un caso de otra categoría.':'Prueba con otro nombre o quita algún filtro.';
   $('empty').querySelector('button').textContent=first?'Explorar el archivo':'Limpiar búsqueda y filtros';
  }
 }
 function reset(){field.value='';controls.forEach(e=>e.value='');render()}
-function section(b){onlySaved=b;collection='all';reset();$('panel').hidden=true;$('filter').setAttribute('aria-expanded','false')}
+function section(a){onlySaved=a==='saved';area=onlySaved?'homicides':a;collection=onlySaved?'all':area;reset();$('panel').hidden=true;$('filter').setAttribute('aria-expanded','false')}
 collectionButtons.forEach(b=>b.onclick=()=>{collection=b.dataset.collection;render()});
-$('all').onclick=()=>section(false);
-$('saved').onclick=()=>section(true);
+$('all').onclick=$('homicides').onclick=()=>section('homicides');
+$('other').onclick=()=>section('other');
+$('saved').onclick=()=>section('saved');
 $('filter').onclick=()=>{$('panel').hidden=!$('panel').hidden;$('filter').setAttribute('aria-expanded',!$('panel').hidden)};
 $('clear').onclick=()=>{field.value='';render();field.focus()};
 field.oninput=render;
 [...controls,$('sort')].forEach(el=>el.onchange=render);
 $('applied').onclick=e=>{const el=e.target.closest('button');if(el){$(el.dataset.remove).value='';render()}};
-document.querySelectorAll('.reset').forEach(el=>el.onclick=()=>{if(onlySaved&&!saved.size)onlySaved=false;collection='all';reset()});
+document.querySelectorAll('.reset').forEach(el=>el.onclick=()=>{if(onlySaved&&!saved.size){section('homicides');return}collection=onlySaved?'all':area;reset()});
 function view(list){
  cards.classList.toggle('list',list);pressed($('rows'),list);pressed($('tiles'),!list);
 }
@@ -121,6 +150,7 @@ function mediaSection(c){const list=medios[c.id]||[];return `<section class="med
 function route(){
  const c=casos.find(c=>location.hash==='#caso-'+c.num);
  if(!c){if(detail.open)detail.close();document.title='Rastro · Archivo criminal';return}
+ if(!onlySaved&&!collectionMatches(c,collection)){const target=otherKeys.find(k=>collectionMatches(c,k))||(['unsolved','acquitted'].find(k=>collectionMatches(c,k))||'homicides');area=otherKeys.includes(target)?'other':'homicides';collection=target;reset()}
  document.title=c.nombre+' · Rastro';
  const related=c.id==='17'?'37':c.id==='37'?'17':null;
  const other=casos.find(f=>f.id===related);
@@ -129,7 +159,7 @@ function route(){
  <small>EXP. ${c.num}</small><h2 id="name">${c.nombre}</h2><p>${c.alias}</p>
  <div class="actions"><button data-save="${c.id}" aria-pressed="${saved.has(c.id)}">${icon('mark')}${saved.has(c.id)?'Guardado':'Guardar'}</button>
  <button id="copy">${icon('share')}Enlace</button></div></div></div>
- <article><dl>${[['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],[c.sinResolver?'Año de referencia':'Condena de referencia',c.anio],['Pena',c.pena],[c.sinResolver||c.situacion||['temporal','historico'].includes(c.tipo)?'Situación judicial':'Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+ <article><dl>${[['Categoría',caseCategory(c)],['Jurisdicción',c.region+', '+c.pais],['Hechos',c.hechos],['Caso',c.balance],[c.sinResolver?'Año de referencia':'Condena de referencia',c.anio],['Pena',c.pena],[c.sinResolver||c.situacion||['temporal','historico'].includes(c.tipo)?'Situación judicial':'Libertad condicional',c.situacion||(c.tipo==='capital'?'No aplicable':labels[c.tipo])]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  <p>${c.relato}</p><h3>${c.pista}</h3><p>${c.detalle}</p><h3>${c.sinResolver?"Estado del expediente":"Condena y posibles revisiones"}</h3><p>${c.revision}</p>
  ${other?`<a href="#caso-${other.num}">Expediente relacionado · ${other.nombre} →</a>`:''}
  ${gallerySection(c)}

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rastro · Archivo criminal</title>
 <meta name="theme-color" content="#101011">
-<meta name="description" content="Busca por nombre, alias, víctima o lugar. Consulta los hechos, las sentencias y las revisiones de libertad condicional de 56 expedientes documentados.">
+<meta name="description" content="Busca por nombre, alias, víctima o lugar. Consulta los hechos, las sentencias y las revisiones de libertad condicional de 57 expedientes documentados.">
 <link rel="icon" href="marca.svg">
 <link rel="preload" href="tipos/BebasNeue_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=38">
-<script defer src="casos.js?v=34"></script><script defer src="extras.js?v=34"></script><script defer src="revision01.js?v=33"></script><script defer src="revision02.js?v=34"></script><script defer src="revision03.js?v=35"></script><script defer src="revision04.js?v=36"></script><script defer src="revision05.js?v=37"></script><script defer src="revision06.js?v=38"></script><script defer src="revision07.js?v=39"></script><script defer src="app.js?v=38"></script>
+<link rel="stylesheet" href="estilo.css?v=40">
+<script defer src="casos.js?v=34"></script><script defer src="extras.js?v=34"></script><script defer src="revision01.js?v=33"></script><script defer src="revision02.js?v=34"></script><script defer src="revision03.js?v=35"></script><script defer src="revision04.js?v=36"></script><script defer src="revision05.js?v=37"></script><script defer src="revision06.js?v=38"></script><script defer src="revision07.js?v=39"></script><script defer src="revision08.js?v=40"></script><script defer src="app.js?v=40"></script>
 </head>
 <body id="top">
 <header><div class="wrap top">
@@ -21,8 +21,9 @@
 <section class="hero">
 <div class="art" aria-hidden="true"><div class="grid"></div><div class="print"></div><div class="scan"></div><b>+</b><b>+</b><b>+</b><b>+</b></div>
 <div class="wrap lead">
-<h1>Archivo criminal<span>.</span></h1>
-<p>Expedientes, resoluciones judiciales y documentales de casos reales.</p>
+<h1 id="area-title">Asesinatos y homicidios<span>.</span></h1>
+<p id="area-description">Casos con condena por asesinato u homicidio. Consulta sus expedientes, fotografías y resoluciones judiciales.</p>
+<div class="areas" role="group" aria-label="Secciones del archivo"><button id="homicides" aria-pressed="true"><i data-icon="folder"></i><span>Asesinatos</span></button><button id="other" aria-pressed="false"><i data-icon="folder"></i><span>Otros delitos</span></button></div>
 <div class="searchrow">
 <div class="field"><i data-icon="search"></i><input id="query" type="search" aria-label="Buscar en el archivo" placeholder="Buscar por nombre, alias, víctima o lugar…" autocomplete="off"><kbd>/</kbd><button hidden id="clear" type="button" aria-label="Borrar búsqueda"><i data-icon="x"></i></button></div>
 <button id="filter" aria-expanded="false" aria-controls="panel"><i data-icon="filter"></i>Filtros<span id="nf"></span></button>
@@ -38,11 +39,22 @@
 <div class="wrap results">
 <section class="collections" aria-labelledby="collectionsTitle">
 <h2 id="collectionsTitle">Colecciones</h2>
-<div class="collection-grid" role="group" aria-label="Filtrar por colección">
-<button type="button" class="collection" data-collection="all" aria-pressed="true"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Todos</strong><small>Archivo completo</small></span><span class="collection-count"></span></button>
-<button type="button" class="collection" data-collection="violence" aria-pressed="false"><span class="collection-icon"><i data-icon="alert"></i></span><span><strong>Violencia extrema</strong><small>Delitos seriales y violencia grave</small></span><span class="collection-count"></span></button>
-<button type="button" class="collection" data-collection="media" aria-pressed="false"><span class="collection-icon"><i data-icon="film"></i></span><span><strong>Cobertura mediática</strong><small>Varios documentales, series o películas</small></span><span class="collection-count"></span></button>
-<button type="button" class="collection" data-collection="unsolved" aria-pressed="false"><span class="collection-icon"><i data-icon="unknown"></i></span><span><strong>Sin rostro o sin resolver</strong><small>Autor no identificado</small></span><span class="collection-count"></span></button>
+<div class="collection-grid" id="homicide-collections" role="group" aria-label="Colecciones de homicidios">
+<button type="button" class="collection" data-collection="homicides" aria-pressed="true"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Asesinatos y homicidios</strong><small>Con condena judicial</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="serial" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Delitos seriales</strong><small>Casos con condena</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="media" aria-pressed="false"><span class="collection-icon"><i data-icon="film"></i></span><span><strong>Cobertura mediática</strong><small>Referencias audiovisuales</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="unsolved" aria-pressed="false"><span class="collection-icon"><i data-icon="unknown"></i></span><span><strong>Sin resolver</strong><small>Sin autor condenado</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="acquitted" aria-pressed="false"><span class="collection-icon"><i data-icon="unknown"></i></span><span><strong>Casos sin condena</strong><small>Absolución penal</small></span><span class="collection-count"></span></button>
+</div>
+<div class="collection-grid" id="other-collections" role="group" aria-label="Colecciones de otros delitos" hidden>
+<button type="button" class="collection" data-collection="other" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Otros delitos</strong><small>Todos los expedientes de esta sección</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="economic" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Fraude y delitos financieros</strong><small>Delitos económicos</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="tax" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Delitos fiscales</strong><small>Condenas tributarias</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="corruption" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Corrupción</strong><small>Abuso de fondos o cargo</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="organized" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Crimen organizado</strong><small>Narcotráfico y organizaciones</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="espionage" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Espionaje</strong><small>Secretos y seguridad nacional</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="cyber" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Ciberdelitos</strong><small>Delitos informáticos</small></span><span class="collection-count"></span></button>
+<button type="button" class="collection" data-collection="attacks" aria-pressed="false"><span class="collection-icon"><i data-icon="folder"></i></span><span><strong>Atentados</strong><small>Procesos judiciales</small></span><span class="collection-count"></span></button>
 </div><p id="collection-note" hidden></p>
 </section>
 <div id="applied"></div>
@@ -59,8 +71,8 @@
 <dialog id="detail" aria-labelledby="name"></dialog>
 <dialog id="guide" aria-labelledby="guideTitle"><button class="close" aria-label="Cerrar"><i data-icon="x"></i></button>
 <article><h2 id="guideTitle">Sobre el archivo</h2>
-<p>Rastro reúne 56 expedientes de España, Estados Unidos, Reino Unido, Francia, Singapur y Sudáfrica. Cada ficha identifica las fuentes del relato y de las imágenes documentales. Los hermanos Menéndez comparten expediente porque fueron juzgados por los mismos hechos.</p>
-<h3>Colecciones</h3><p>Las colecciones no establecen un ranking de personas ni de atrocidades. Violencia extrema reúne expedientes de delitos seriales y violencia grave; no es un diagnóstico de sadismo. Cobertura mediática selecciona expedientes con más de una referencia audiovisual localizada. En sin resolver se incluyen expedientes sin autor establecido judicialmente; no se muestran retratos inventados.</p><h3>Cómo leer las cifras</h3><p>El país corresponde al tribunal que dictó la pena. La fecha de la tarjeta es la del veredicto o la primera condena recogida. El texto explica las modificaciones posteriores. Distinguimos las muertes probadas de las atribuidas y separamos el cargo de conspiración de Joaquín Guzmán.</p>
+<p>Rastro reúne 57 expedientes de España, Estados Unidos, Reino Unido, Francia, Singapur y Sudáfrica. Cada ficha identifica las fuentes del relato y de las imágenes documentales. Los hermanos Menéndez comparten expediente porque fueron juzgados por los mismos hechos.</p>
+<h3>Colecciones</h3><p>Las colecciones no establecen un ranking de personas ni de atrocidades. La portada muestra exclusivamente expedientes con condenas por asesinato u homicidio. Los delitos financieros, fiscales, de corrupción, crimen organizado, espionaje, ciberdelitos y atentados tienen colecciones separadas. Los casos sin resolver y las absoluciones penales no se mezclan con condenas por homicidio. Cobertura mediática selecciona expedientes de homicidio con varias referencias audiovisuales localizadas. No se muestran retratos inventados.</p><h3>Cómo leer las cifras</h3><p>El país corresponde al tribunal que dictó la pena. La fecha de la tarjeta es la del veredicto o la primera condena recogida. El texto explica las modificaciones posteriores. Distinguimos las muertes probadas de las atribuidas y separamos el cargo de conspiración de Joaquín Guzmán.</p>
 <h3>¿Pueden salir de prisión?</h3><p>Una audiencia permite solicitar la libertad, sin garantizarla. En España la prisión permanente revisable exige una decisión judicial. En Inglaterra y Gales una orden de cumplimiento íntegro excluye la libertad condicional ordinaria. En Estados Unidos el régimen depende de la jurisdicción y la fecha del delito.</p>
 <p>Las fichas recogen resoluciones documentadas hasta el 1 de enero de 2027. Las decisiones posteriores pueden cambiar la situación. Los enlaces de cada expediente permiten consultar las fuentes originales.</p>
 <h3>Fotografías y créditos</h3><p>Cada portada muestra a la persona identificada, no un lugar. Los casos sin autor identificado mantienen una portada neutra. Los retratos se muestran en blanco y negro en el índice. Abre la referencia fotográfica de cada ficha para consultar su procedencia. Los derechos de cada imagen corresponden a sus titulares.</p>

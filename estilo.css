@@ -260,3 +260,14 @@ article p,#empty p{color:#c6beb9}article a{color:#e99387}
 
 /* Las dos personas del expediente Asunta deben verse juntas. */
 .shot img[src="fotos/84-retrato.webp"],.head img[src="fotos/84-retrato.webp"]{object-fit:contain;object-position:center;background:#151516}
+
+/* Navegación principal: homicidios separados del resto del archivo. */
+.areas{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px;position:relative}
+.areas button{border:1px solid var(--line);border-radius:8px;background:#1a181b;padding:12px 19px;gap:8px;color:#c7c0ba;font-weight:650;font-size:14px}
+.areas button[aria-pressed=true]{border-color:#b05b53;background:#302225;color:#fff4ed}
+.areas button svg{width:18px;height:18px;color:#dc897e}
+.collection-grid[hidden]{display:none}
+.case-category{display:inline-block;margin-top:6px;border:1px solid #ffffff36;background:#171517bb;color:#f0d7cf;border-radius:4px;padding:3px 6px;font-size:10px;line-height:1.15}
+.list .case-category{margin-top:3px}
+@media(min-width:1051px){#homicide-collections{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:570px){.areas{gap:7px;margin-bottom:14px}.areas button{font-size:13px;padding:10px 12px}.case-category{font-size:9px;margin-top:4px}.lead>p{max-width:90%}.list .case-category{font-size:9px}}
