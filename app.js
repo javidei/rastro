@@ -15,7 +15,7 @@ const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="c
 document.querySelectorAll('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const labels={no:'Sin libertad condicional',si:'Con opción de solicitarla',rev:'Prisión permanente revisable',larga:'Mínimo superior a una vida',capital:'Pena de muerte',temporal:'Pena de duración determinada',historico:'Expediente histórico',sinresolver:'Sin resolver'};
 const pos={0:'50% 46%',1:'50% 20%',2:'50% 41%',3:'50% 14%',6:'59% 20%',7:'41% 20%',9:'46% 65%',10:'50% 8%',11:'50% 12%',12:'50% 0%',13:'50% 3%',14:'36% 10%',15:'50% 3%',17:'50% 24%',18:'50% 16%',19:'50% 4%',36:'50% 10%'};
-const style=c=>'--pos:'+(pos[c.id]||'50% 22%');
+const style=c=>'--pos:'+(c.imagen?.includes('retrato')?'50% 22%':pos[c.id]||'50% 22%');
 const photoUrl=c=>c.imagen||`fotos/${c.id}.webp`;
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 // Un reintento local en caso de fallo de la fotografía; las carátulas remotas son opcionales.
@@ -37,9 +37,9 @@ for(const d of [...new Set(casos.map(decade))].sort().reverse())controls[2].add(
 for(const p of [...new Set(Object.values(medios).flat().map(m=>m.plataforma))].sort((a,b)=>a.localeCompare(b,'es')))controls[3].add(new Option(p,p));
 const pressed=(el,b)=>el.setAttribute('aria-pressed',String(b));
 const unidentified=()=>`<span class="unknown-portrait" role="img" aria-label="Autor sin identificar">${icon("unknown")}<span>Sin autor identificado</span></span>`;
-const withheld=()=>`<span class="unknown-portrait" role="img" aria-label="Retrato no publicado">${icon("unknown")}<span>Retrato no publicado</span></span>`;
+const withheld=()=>`<span class="unknown-portrait" role="img" aria-label="Retrato no localizado">${icon("unknown")}<span>Retrato no localizado</span></span>`;
 const contextual=c=>`<span class="context-portrait"><img src="${esc(c.imagenContexto)}" alt="${esc(c.fotoContexto)} (imagen de contexto)" loading="lazy" decoding="async"><span class="context-label">Imagen de contexto</span></span>`;
-const photoMarkup=(c,head=false)=>c.sinResolver?unidentified():c.imagenContexto?contextual(c):c.sinRetrato?withheld():`<img ${head?`style="${style(c)}" alt="${c.nombre}"`:'alt=""'} src="${photoUrl(c)}" data-case-photo ${head?"":"loading=\"eager\""} decoding="async">`;
+const photoMarkup=(c,head=false)=>c.sinResolver?unidentified():c.sinRetrato?withheld():`<img ${head?`style="${style(c)}" alt="${c.nombre}"`:'alt=""'} src="${photoUrl(c)}" data-case-photo ${head?"":"loading=\"eager\""} decoding="async">`;
 const card=c=>`<div class="card" style="${style(c)}">
 <a class="open" href="#caso-${c.num}" aria-label="Abrir expediente de ${c.nombre}">
 <span class="shot">${photoMarkup(c)}
